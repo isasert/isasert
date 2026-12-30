@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="260" viewBox="0 0 850 260" fill="none">
+    <defs>
+        <!-- Daktilo metin kırpma alanı -->
+        <clipPath id="typeClip">
+            <rect class="type-mask" x="34" y="108" width="0" height="36"/>
+        </clipPath>
+        <!-- Çok hafif CRT tarama çizgisi deseni -->
+        <pattern id="crtLines" width="4" height="4" patternUnits="userSpaceOnUse">
+            <rect width="4" height="1" fill="#ffffff" fill-opacity="0.02"/>
+        </pattern>
+    </defs>
+
+    <style>
+        .term-font {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        /* Daktilo yazma animasyonu */
+        .type-mask {
+            animation: typeReveal 4.2s steps(29, end) infinite;
+        }
+        @keyframes typeReveal {
+            0%, 8%   { width: 0px; }
+            55%, 86% { width: 333px; }
+            96%, 100%{ width: 0px; }
+        }
+
+        /* İmleç hareketi ve yanıp sönme */
+        .cursor-block {
+            animation:
+                cursorMove 4.2s steps(29, end) infinite,
+                cursorBlink 0.75s step-end infinite;
+        }
+        @keyframes cursorMove {
+            0%, 8%   { transform: translateX(0px); }
+            55%, 86% { transform: translateX(337px); }
+            96%, 100%{ transform: translateX(0px); }
+        }
+        @keyframes cursorBlink {
+            0%, 50%  { opacity: 1; }
+            51%, 100%{ opacity: 0; }
+        }
+
+        /* Tux omuz eklemlerinden sabit, doğal ve zıt fazlı yazma hareketi */
+        .tux-arm-left {
+            transform-origin: 630px 136px;
+            animation: typeLeft 0.48s ease-in-out infinite alternate;
+        }
+        .tux-arm-right {
+            transform-origin: 714px 136px;
+            animation: typeRight 0.48s ease-in-out infinite alternate;
+        }
+        @keyframes typeLeft {
+            0%   { transform: rotate(0deg); }
+            100% { transform: rotate(-4.5deg) translateY(1.2px); }
+        }
+        @keyframes typeRight {
+            0%   { transform: rotate(4.5deg) translateY(1.2px); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Gövdede çok hafif nefes/ritim */
+        .tux-body-group {
+            transform-origin: 672px 212px;
+            animation: tuxBob 0.96s ease-in-out infinite alternate;
+        }
+        @keyframes tuxBob {
+            0%   { transform: translateY(0px); }
+            100% { transform: translateY(1px); }
+        }
+
+        /* Göz kırpma ve satır okuma bakışı */
+        .tux-eyes {
+            transform-origin: 672px 92px;
+            animation: tuxBlink 4.8s ease-in-out infinite;
+        }
+        @keyframes tuxBlink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            95%           { transform: scaleY(0.1); }
+        }
+        .tux-pupils {
+            animation: tuxGlance 3.6s ease-in-out infinite;
+        }
+        @keyframes tuxGlance {
+            0%, 100% { transform: translate(0px, 0px); }
+            35%      { transform: translate(-1.2px, 0.8px); }
+            70%      { transform: translate(1.2px, 0.8px); }
+        }
+
+        /* Kahve dumanı */
+        .steam-1 {
+            animation: steamRise 2.4s ease-in-out infinite;
+        }
+        .steam-2 {
+            animation: steamRise 2.4s ease-in-out 1.1s infinite;
+        }
+        @keyframes steamRise {
+            0%   { opacity: 0; transform: translateY(4px); }
+            40%  { opacity: 0.65; }
+            100% { opacity: 0; transform: translateY(-9px); }
+        }
+
+        /* Havada süzülen kod efektleri */
+        .float-1 { animation: floatSym 3.8s ease-in-out infinite; }
+        .float-2 { animation: floatSym 4.2s ease-in-out 0.6s infinite; }
+        .float-3 { animation: floatSym 3.5s ease-in-out 1.2s infinite; }
+        .float-4 { animation: floatSym 4.5s ease-in-out 0.3s infinite; }
+        .float-5 { animation: floatSym 4.0s ease-in-out 1.7s infinite; }
+        @keyframes floatSym {
+            0%, 100% { transform: translateY(0px); }
+            50%      { transform: translateY(-6px); }
+        }
+    </style>
+
+    <!-- Terminal Ana Pencere -->
+    <rect x="1" y="1" width="848" height="258" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+    <!-- Üst Başlık Çubuğu -->
+    <path d="M 1.75 12 C 1.75 6.3 6.3 1.75 12 1.75 L 838 1.75 C 843.7 1.75 848.25 6.3 848.25 12 L 848.25 34 L 1.75 34 Z" fill="#161b22"/>
+    <line x1="1.5" y1="34" x2="848.5" y2="34" stroke="#30363d" stroke-width="1"/>
+
+    <!-- Pencere Kontrol Noktaları -->
+    <circle cx="20" cy="18" r="5.5" fill="#ff5f56"/>
+    <circle cx="38" cy="18" r="5.5" fill="#ffbd2e"/>
+    <circle cx="56" cy="18" r="5.5" fill="#27c93f"/>
+
+    <!-- Başlık Çubuğu Metni -->
+    <text x="425" y="22" text-anchor="middle" class="term-font" font-size="12" fill="#8b949e">isasert@linux:~/github</text>
+
+    <!-- Çok Hafif CRT Tarama Çizgileri -->
+    <rect x="2" y="35" width="846" height="196" fill="url(#crtLines)"/>
+
+    <!-- Sol Arka Plan Silik Sistem Çıktıları -->
+    <g class="term-font" font-size="11" fill="#8b949e" opacity="0.28">
+        <text x="34" y="60">[OK] mounted /dev/projects</text>
+        <text x="34" y="176">$ git status --short</text>
+        <text x="34" y="193">M  README.md   |   uptime: 99.9%</text>
+    </g>
+
+    <!-- Sol Taraf: Komut Satırı + Tek Satır Daktilo Karşılama -->
+    <g class="term-font">
+        <!-- Komut Satırı Prompt -->
+        <text x="34" y="96" font-size="14" font-weight="600">
+            <tspan fill="#3fb950">isasert@linux</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#58a6ff">~/github</tspan><tspan fill="#8b949e">$</tspan>
+        </text>
+
+        <!-- Tek Satır Daktilo Metni -->
+        <g clip-path="url(#typeClip)">
+            <text x="34" y="133" font-size="19" font-weight="700" fill="#f0f6fc">Welcome to my GitHub profile!</text>
+        </g>
+
+        <!-- Yanıp Sönen Blok İmleç -->
+        <rect class="cursor-block" x="34" y="115" width="10" height="22" rx="1.5" fill="#3fb950"/>
+    </g>
+
+    <!-- Sağ Taraf: Masa Çizgisi (y = 212) + Kodlayan Tux + Ekstralar -->
+    <g>
+        <!-- Havada Süzülen Kod Efektleri -->
+        
+            <g class="code-effects" font-family="'JetBrains Mono', monospace" font-weight="600" fill="#3fb950">
+                <text class="float-1" x="576" y="96" font-size="13" opacity="0.65">{ }</text>
+                <text class="float-2" x="748" y="88" font-size="13" opacity="0.6">/&gt;</text>
+                <text class="float-3" x="590" y="148" font-size="12" opacity="0.55">;</text>
+                <text class="float-4" x="764" y="138" font-size="11" opacity="0.55">01</text>
+                <text class="float-5" x="722" y="64" font-size="11" opacity="0.5">&amp;&amp;</text>
+            </g>
+
+        <!-- Masa Üstü Gölge / Yüzey Çizgisi -->
+        <line x1="560" y1="212" x2="812" y2="212" stroke="#30363d" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Klasik Flat-Shaded veya 16-Bit Pixel Tux -->
+        
+            <g class="tux-scene">
+                <!-- Tux Gövde + Kafa (Masa arkasında oturan klasik armut silüeti) -->
+                <g class="tux-body-group">
+                    <!-- Sol Yarı Gövde (#2c2c2c) -->
+                    <path d="M 672 62
+                             C 648 62, 638 77, 638 97
+                             C 638 111, 634 123, 626 141
+                             C 618 160, 616 184, 620 212
+                             L 672 212 Z"
+                          fill="#2c2c2c"/>
+
+                    <!-- Sağ Yarı Gövde (#0d0d0d) -->
+                    <path d="M 672 62
+                             C 696 62, 706 77, 706 97
+                             C 706 111, 710 123, 718 141
+                             C 726 160, 728 184, 724 212
+                             L 672 212 Z"
+                          fill="#0d0d0d"/>
+
+                    <!-- Sol Yarı Beyaz Göbek (#ffffff) -->
+                    <path d="M 672 114
+                             C 655 114, 643 132, 639 156
+                             C 636 175, 637 195, 641 212
+                             L 672 212 Z"
+                          fill="#ffffff"/>
+
+                    <!-- Sağ Yarı Gölgeli Beyaz Göbek (#d4d4d8) -->
+                    <path d="M 672 114
+                             C 689 114, 701 132, 705 156
+                             C 708 175, 707 195, 703 212
+                             L 672 212 Z"
+                          fill="#d4d4d8"/>
+
+                    <!-- Kafa & Yüz Detayları -->
+                    <g class="tux-face">
+                        <!-- Gözler (Klasik uzun dikey beyaz oval) -->
+                        <g class="tux-eyes">
+                            <!-- Sol Göz -->
+                            <ellipse cx="660" cy="92" rx="7.2" ry="10.2" fill="#ffffff"/>
+                            <!-- Sağ Göz -->
+                            <ellipse cx="684" cy="92" rx="7.2" ry="10.2" fill="#e4e4e7"/>
+
+                            <!-- Göz Bebekleri (Hafif satır takip eden animasyonlu) -->
+                            <g class="tux-pupils">
+                                <ellipse cx="661.5" cy="94" rx="3.2" ry="4.5" fill="#0d0d0d"/>
+                                <circle cx="660.3" cy="91.8" r="1.2" fill="#ffffff"/>
+                                <ellipse cx="682.5" cy="94" rx="3.2" ry="4.5" fill="#0d0d0d"/>
+                                <circle cx="681.3" cy="91.8" r="1.2" fill="#ffffff"/>
+                            </g>
+                        </g>
+
+                        <!-- Gülümseyen Turuncu Gaga (Dikey çift tonlu) -->
+                        <!-- Sol yarı gaga -->
+                        <path d="M 672 97
+                                 C 665 97, 657 104, 655 108
+                                 C 659 115, 666 118, 672 118 Z"
+                              fill="#f59e0b"/>
+                        <!-- Sağ yarı gaga -->
+                        <path d="M 672 97
+                                 C 679 97, 687 104, 689 108
+                                 C 685 115, 678 118, 672 118 Z"
+                              fill="#d97706"/>
+                        <!-- Sıcak gülümseme çizgisi -->
+                        <path d="M 657.5 108.5 Q 672 117 686.5 108.5"
+                              fill="none" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/>
+                    </g>
+                </g>
+
+                <!-- DÜZELTİLMİŞ KOLLAR / KANATLAR (Omuzlara boşluksuz bağlı, dirsekten klavyeye kıvrılan) -->
+                <!-- Sol Kanat (#2c2c2c) - transform-origin tam sol omuz eklemi (630px 136px) -->
+                <g class="tux-arm-left">
+                    <path d="M 633 130
+                             C 621 136, 610 151, 612 167
+                             C 614 180, 626 188, 643 189
+                             C 648 189, 651 184, 648 179
+                             C 644 174, 633 172, 629 164
+                             C 626 157, 631 146, 638 140 Z"
+                          fill="#2c2c2c"/>
+                </g>
+
+                <!-- Sağ Kanat (#0d0d0d) - transform-origin tam sağ omuz eklemi (714px 136px) -->
+                <g class="tux-arm-right">
+                    <path d="M 711 130
+                             C 723 136, 734 151, 732 167
+                             C 730 180, 718 188, 701 189
+                             C 696 189, 693 184, 696 179
+                             C 700 174, 711 172, 715 164
+                             C 718 157, 713 146, 706 140 Z"
+                          fill="#0d0d0d"/>
+                </g>
+
+                <!-- ORANTILI MAT LAPTOP (Klavye ve kanat uçlarının önünde, yüzü kapatmaz) -->
+                <g class="tux-laptop">
+                    <!-- Laptop Gövde Alt Taban (Masa üstünde y=207..212) -->
+                    <rect x="618" y="207" width="108" height="5" rx="2" fill="#334155"/>
+                    <!-- Laptop Ekran Kapağı (Mat koyu slate, parlama/ışık yok) -->
+                    <rect x="624" y="156" width="96" height="52" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+                    <!-- İç çerçeve derinlik çizgisi -->
+                    <rect x="627" y="159" width="90" height="46" rx="3.5" fill="#0f172a"/>
+                    <!-- Kapak arkasında temiz terminal >_ logosu -->
+                    <text x="672" y="187" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="#3fb950">&gt;_</text>
+                </g>
+            </g>
+
+        <!-- Kahve Kupası -->
+        
+            <g class="coffee-mug">
+                <!-- Yükselen Duman -->
+                <path class="steam-1" d="M 761 180 Q 758 173 762 167" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>
+                <path class="steam-2" d="M 769 178 Q 772 171 768 164" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- Kulp -->
+                <path d="M 777 190 C 785 190, 785 204, 777 204" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+                <!-- Kupa Gövde -->
+                <rect x="754" y="185" width="24" height="27" rx="3" fill="#e2e8f0"/>
+                <!-- Sağ gölge -->
+                <path d="M 770 185 L 775 185 C 776.7 185 778 186.3 778 188 L 778 209 C 778 210.7 776.7 212 775 212 L 770 212 Z" fill="#cbd5e1"/>
+                <!-- Üst ağız çizgisi -->
+                <rect x="754" y="185" width="24" height="3" rx="1.5" fill="#94a3b8"/>
+                <!-- </> Simgesi -->
+                <text x="766" y="202" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#334155">&lt;/&gt;</text>
+            </g>
+    </g>
+
+    <!-- Alt tmux Durum Çubuğu -->
+    <path d="M 1.75 231 L 848.25 231 L 848.25 248 C 848.25 253.7 843.7 258.25 838 258.25 L 12 258.25 C 6.3 258.25 1.75 253.7 1.75 248 Z" fill="#161b22"/>
+    <line x1="1.5" y1="231" x2="848.5" y2="231" stroke="#30363d" stroke-width="1"/>
+
+    <g class="term-font" font-size="11">
+        <!-- Sol tmux etiketi -->
+        <rect x="14" y="236" width="66" height="17" rx="3" fill="#3fb950" fill-opacity="0.16"/>
+        <text x="47" y="248" text-anchor="middle" font-weight="600" fill="#3fb950">[0] bash</text>
+        <text x="94" y="248" fill="#8b949e">git:(<tspan fill="#3fb950">main</tspan>)</text>
+
+        <!-- Sağ durum bilgisi -->
+        <text x="834" y="248" text-anchor="end" fill="#8b949e">UTF-8 <tspan fill="#484f58">|</tspan> <tspan fill="#3fb950">linux</tspan></text>
+    </g>
+</svg>
